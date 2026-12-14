@@ -29,6 +29,9 @@ function validate(line: string): { characters: number; words: number } {
   if (/\t| {2}/.test(line)) {
     throw new Error("entry must use single spaces only");
   }
+  if (/[\u0000-\u001f\u007f]/.test(line)) {
+    throw new Error("entry must not contain control characters");
+  }
 
   return { characters, words };
 }
